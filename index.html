@@ -276,7 +276,7 @@ svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:roun
     if(narrow){
       pts=stops.map((p,i)=>({x:i%2?W*0.62:W*0.12,y:30+i*(H-60)/(stops.length-1)}));
     }else{
-      pts=stops.map((p,i)=>({x:40+i*(W-80)/(stops.length-1),y:H*0.62-Math.sin(i/(stops.length-1)*Math.PI*1.15)*H*0.32}));
+      pts=stops.map((p,i)=>({x:40+i*(W-80)/(stops.length-1),y:(H-90)-i/(stops.length-1)*(H-140)}));
     }
     let d=`M${pts[0].x},${pts[0].y}`;
     for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];
@@ -284,8 +284,8 @@ svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:roun
     const grid=Array.from({length:7},(_,i)=>`<line x1="0" x2="${W}" y1="${(i+.5)*H/7}" y2="${(i+.5)*H/7}" stroke="rgba(143,211,255,.07)"/>`).join('');
     const last=pts.length-1;
     const marks=pts.map((p,i)=>{
-      const lx=narrow?p.x+18:p.x,la=narrow?'start':(i===0?'start':i===last?'end':'middle');
-      const ly=narrow?p.y-2:(p.y<H*0.4?p.y+34:p.y-40);
+      const lx=narrow?p.x+18:(i===last?p.x+6:p.x-6),la=narrow||i<last?'start':'end';
+      const ly=narrow?p.y-2:(i===last?p.y-50:p.y+32);
       const col=i===last?'#ff5c8a':'#8fd3ff';
       return `${i===last?`<circle class="pulse" cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#ff5c8a" stroke-width="2"/>`:''}
       <circle cx="${p.x}" cy="${p.y+3}" r="9" fill="rgba(0,0,0,.35)"/>
