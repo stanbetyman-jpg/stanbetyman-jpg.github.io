@@ -101,7 +101,19 @@ h3{font-size:20px;margin:0 0 8px;font-weight:600}
 @media(prefers-reduced-motion:reduce){.pain{transition:none}.pain:hover{transform:none}}
 .fig{position:relative;min-height:360px;margin-top:clamp(18px,3vw,36px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.strip{background:var(--bg2);border-block:1px solid var(--line)}
+.strip{background:rgba(14,47,82,.55);border-block:1px solid var(--line)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;display:block}
+.orb{width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.38;mix-blend-mode:screen;will-change:transform}
+.o1{background:radial-gradient(circle,#2f7dd1 0%,transparent 65%);top:-20vmax;left:-15vmax;animation:drift1 38s ease-in-out infinite alternate}
+.o2{background:radial-gradient(circle,#ff5c8a 0%,transparent 60%);bottom:-25vmax;right:-20vmax;opacity:.28;animation:drift2 44s ease-in-out infinite alternate}
+.o3{background:radial-gradient(circle,#8fd3ff 0%,transparent 60%);top:30%;left:40%;width:40vmax;height:40vmax;opacity:.22;animation:drift3 52s ease-in-out infinite alternate}
+.grid{inset:0;background-image:linear-gradient(rgba(143,211,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,211,255,.06) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+.grain{inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.07}
+@keyframes drift1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-16vmax,-10vmax) scale(1.1)}}
+@keyframes drift3{to{transform:translate(-20vmax,14vmax) scale(.85)}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .stat strong{display:block;font-weight:300;font-size:clamp(30px,3.4vw,46px);line-height:1;color:var(--sky);white-space:nowrap}
 .stat span{color:var(--soft);font-size:15px}
@@ -152,6 +164,7 @@ svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:roun
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="grid"></i><i class="grain"></i></div>
 <nav><div class="wrap"><b>Stan Kikot</b><a href="#work">What I do</a><a href="#proof">Results</a><a href="#voices">Testimonials</a><a href="#route">Route</a><a href="#approach">Approach</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band hero"><div class="wrap">
