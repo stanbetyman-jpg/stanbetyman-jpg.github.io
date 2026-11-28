@@ -85,7 +85,20 @@ h3{font-size:20px;margin:0 0 8px;font-weight:600}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--pink);color:#0a2540;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);margin-left:10px}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-.hero{padding-bottom:0}
+.hero{padding-top:clamp(32px,5vw,72px)}
+.who{margin:0 0 14px;color:var(--sky);font-weight:600;font-size:16px}
+.hero h1{font-size:clamp(38px,5.2vw,68px);max-width:24ch}
+.hero .lede{max-width:52ch;margin-bottom:30px}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pain{padding:24px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.pain:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--sky)}
+.pain h3{font-size:20px;line-height:1.3;margin:0}
+.pain p{margin:0;color:var(--soft)}
+.pain .proof{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--pink);font-weight:600}
+.cta{margin-top:30px}
+@media(max-width:900px){.pains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pains{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.pain{transition:none}.pain:hover{transform:none}}
 .fig{position:relative;min-height:360px;margin-top:clamp(18px,3vw,36px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .strip{background:var(--bg2);border-block:1px solid var(--line)}
@@ -139,13 +152,21 @@ svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:roun
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Stan Kikot</b><a href="#work">What I do</a><a href="#proof">Results</a><a href="#route">Route</a><a href="#approach">Approach</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Stan Kikot</b><a href="#work">What I do</a><a href="#proof">Results</a><a href="#voices">Testimonials</a><a href="#route">Route</a><a href="#approach">Approach</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band hero"><div class="wrap">
-  <h1>Stan Kikot</h1>
-  <p class="lede">For CEOs who are tired of guessing about customers. I find out what they really need and turn it into decisions you can bet on. Faster now, with AI.</p>
-  <a class="btn" href="#contact">Start a conversation</a><a class="btn ghost" href="#proof">See results</a>
-  <div class="fig" aria-label="Career route across three continents from 2001 to today"><svg id="route" role="img"></svg></div>
+  <p class="who">Stan Kikot · Customer research and AI strategy for CEOs, Prague</p>
+  <h1>Out-innovate your competitors on evidence, not guesswork.</h1>
+  <p class="lede">Most CEOs I meet face one of these six problems. Each one has the same root cause: decisions made without hearing from customers first.</p>
+  <div class="pains">
+    <article class="pain"><h3>“Competitors are out-innovating us.”</h3><p>I find the unmet customer needs your rivals have missed and test new ideas with real customers in days.</p><span class="proof">Product launched from research: 70% active users against a 50% target</span></article>
+    <article class="pain"><h3>“Our AI spend isn't paying off.”</h3><p>I build AI products around what customers actually need, not just what the technology can do.</p><span class="proof">AI shopping assistant vision for Rohlik.cz, six markets</span></article>
+    <article class="pain"><h3>“Growth has stalled and nobody knows why.”</h3><p>I find out why customers choose you, stay or leave, and which fix will move the numbers.</p><span class="proof">Found the root cause of falling loan applications and turned it around</span></article>
+    <article class="pain"><h3>“We're about to launch, expand or reprice.”</h3><p>I test the idea with the people who will pay for it, before you commit the budget.</p><span class="proof">Market launch in Vietnam that reached the number one position</span></article>
+    <article class="pain"><h3>“A merger or rebrand could cost us customers.”</h3><p>I map what customers must keep so integration protects loyalty instead of eroding it.</p><span class="proof">Deal experience: led a 50% stake acquisition in a fintech studio</span></article>
+    <article class="pain"><h3>“Customer feedback never changes our decisions.”</h3><p>I set up feedback loops that link what customers say to what the business earns.</p><span class="proof">Built a customer experience practice: USD 1M won in one year</span></article>
+  </div>
+  <div class="cta"><a class="btn" href="#contact">Talk about your problem</a><a class="btn ghost" href="#proof">See results</a></div>
 </div></header>
 
 <section class="band strip"><div class="wrap stats">
@@ -189,6 +210,7 @@ svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:roun
 
 <section class="band" id="route"><div class="wrap">
   <h2>The route so far</h2>
+  <div class="fig" aria-label="Career route across three continents from 2001 to today"><svg id="route-svg" role="img"></svg></div>
   <div class="grid3">
     <div class="card"><span class="k">2001 to 2005 · Prague</span><h3>Finance and deals</h3><p>Mergers and acquisitions advisory, municipal finance and structured deals at a Czech bank.</p></div>
     <div class="card"><span class="k">2005 to 2016 · Vietnam, Prague, Bratislava</span><h3>Research leader</h3><p>Chief analyst at a consumer finance start-up in Vietnam, then strategy and research manager at an international insurer.</p></div>
@@ -239,7 +261,7 @@ svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:roun
 
 <script>
 {
-  const s=document.getElementById('route');
+  const s=document.getElementById('route-svg');
   const stops=[
     {y:'2001',t:'Prague',d:'Finance and deals'},
     {y:'2005',t:'Vietnam',d:'Start-up launch'},
