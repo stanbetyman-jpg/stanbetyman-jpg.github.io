@@ -116,6 +116,13 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sky);outline-off
 #out{display:none;margin-top:6px;padding:16px;border-radius:12px;background:rgba(255,92,138,.12);box-shadow:inset 0 0 0 1px rgba(255,92,138,.4)}
 #out pre{white-space:pre-wrap;font:15px/1.5 inherit;font-family:inherit;margin:0 0 12px}
 footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.quote{margin:0;padding:26px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:18px}
+.quote blockquote{margin:0;font-size:17px;line-height:1.55}
+.quote blockquote::before{content:"\201C";display:block;font-size:56px;line-height:.7;color:var(--pink)}
+.quote figcaption{color:var(--soft);font-size:15px;margin-top:auto}
+.quote figcaption b{color:var(--ink);display:block}
+@media(max-width:900px){.quotes{grid-template-columns:minmax(0,1fr)}}
 .faq{display:grid;gap:12px;margin-top:24px;max-width:860px}
 .faq details{border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);padding:0 22px}
 .faq summary{cursor:pointer;font-weight:600;font-size:19px;padding:18px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -168,6 +175,16 @@ svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:roun
     <div class="case"><h3>AI product design for Rohlik.cz</h3><p>User research for the online grocer across six countries, turning shopper needs into the product vision for Maia, its AI shopping assistant.</p><p class="res">An AI assistant concept grounded in how real shoppers plan and buy, in six markets.</p></div>
     <div class="case"><h3>Customer experience business development</h3><p>Built a customer experience practice pipeline in the Czech market for a global research company.</p><p class="res">USD 1M in contracts secured within one year.</p></div>
   </div>
+</div></section>
+
+<section class="band" id="voices"><div class="wrap">
+  <h2>What people I've worked with say</h2>
+  <div class="quotes">
+    <figure class="quote"><blockquote>He stood out to us as he has a rare combination of User Research expertise and business acumen resulting in research that was conducted well but also with insights into the impact on business, both short and long term.</blockquote><figcaption><b>M.W., Head of UX and Design</b>Global software company, managed Stan directly</figcaption></figure>
+    <figure class="quote"><blockquote>He went above and beyond what we initially hired him for (user research/studies) and started leading on product strategy, development, UI, and project organization. What impressed me even more was his ability to gain an understanding of an entirely new area of tech in a matter of a few weeks. (…) An instant hire. No questions asked.</blockquote><figcaption><b>S.V., Product marketing and go-to-market leader</b>Managed Stan directly</figcaption></figure>
+    <figure class="quote"><blockquote>He is knowledgeable in many industries and has a wealth of life experience to offer, often giving new perspectives when working on projects.</blockquote><figcaption><b>C.M., UX Designer</b>Worked with Stan on the same team</figcaption></figure>
+  </div>
+  <p class="note" style="margin-top:20px">Full recommendations on <a href="https://www.linkedin.com/in/skikot" rel="me">LinkedIn</a>.</p>
 </div></section>
 
 <section class="band" id="route"><div class="wrap">
