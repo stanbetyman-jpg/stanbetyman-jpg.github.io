@@ -64,7 +64,7 @@ Every save is a **commit**. To see them all, click **Commits** (the clock icon) 
 
 ## Open to-dos
 
-- [ ] Register the site in Google Search Console and submit `sitemap.xml`
+- [x] Register the site in Google Search Console and submit `sitemap.xml` (done 28 Nov 2026: verified with the google8c0999ff43d4fc77.html file, which must stay in the folder; sitemap submitted; indexing requested)
 - [ ] Buy the domain (kikot.cz or stankikot.cz were free on 28 Nov 2026) and connect it
 - [ ] Add a professional photo and a link preview image (1200 x 630 pixels)
 - [ ] Ask 2 or 3 senior business contacts for fresh LinkedIn recommendations, then update the testimonials
