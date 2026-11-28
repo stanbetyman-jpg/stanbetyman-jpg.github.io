@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stan Kikot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain, senior; a strategist who has done the fieldwork
+   IDEA: a navigator's route chart: every career stop is a waypoint on one line
+   PICTURE: a drawn route across years and continents, waypoints glowing, the newest pulsing
+   COLOUR and TYPE: deep sea ground, sky lines, white text, one signal pink; Hanken Grotesk light for the big name
+   LAYOUT: three horizontal strips on one axis (name, route, proof), then services, approach, contact */
+:root{color-scheme:light dark;--bg:#0a2540;--bg2:#0e2f52;--ink:#fff;--soft:#b9d3ea;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-weight:600;margin-right:auto}
+nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+h1{font-weight:300;font-size:clamp(44px,8vw,104px);line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 8px;font-weight:600}
+.lede{font-size:clamp(19px,2.2vw,24px);color:var(--soft);max-width:34ch;margin:18px 0 26px;line-height:1.35}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--pink);color:#0a2540;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);margin-left:10px}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.hero{padding-bottom:0}
+.fig{position:relative;min-height:360px;margin-top:clamp(18px,3vw,36px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.strip{background:var(--bg2);border-block:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat strong{display:block;font-weight:300;font-size:clamp(30px,3.4vw,46px);line-height:1;color:var(--sky);white-space:nowrap}
+.stat span{color:var(--soft);font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:28px}
+.card{padding:26px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.card p{margin:0;color:var(--soft)}
+.card .k{color:var(--pink);font-weight:700;font-size:15px;margin-bottom:10px;display:block}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.case{padding:24px 26px;border-left:3px solid var(--sky);background:rgba(143,211,255,.05);border-radius:0 14px 14px 0}
+.case p{margin:6px 0 0;color:var(--soft)}
+.case .res{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{position:relative;padding-top:54px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:#0a2540;font-weight:700}
+.step::after{content:"";position:absolute;top:20px;left:48px;right:-14px;height:1.5px;background:var(--line)}
+.step:last-child::after{display:none}
+.step p{margin:4px 0 0;color:var(--soft)}
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:14px}
+label{font-size:15px;color:var(--soft);display:grid;gap:6px}
+input,textarea,select{font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--sky);outline-offset:1px}
+.note{font-size:14px;color:var(--soft)}
+#out{display:none;margin-top:6px;padding:16px;border-radius:12px;background:rgba(255,92,138,.12);box-shadow:inset 0 0 0 1px rgba(255,92,138,.4)}
+#out pre{white-space:pre-wrap;font:15px/1.5 inherit;font-family:inherit;margin:0 0 12px}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@keyframes pulse{0%{r:9;opacity:.9}100%{r:26;opacity:0}}
+svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:round}
+.pulse{animation:pulse 2.2s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}html{scroll-behavior:auto}}
+@media(max-width:900px){.grid3,.cases{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step::after{display:none}.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:420px}nav a{font-size:14px}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Stan Kikot</b><a href="#work">What I do</a><a href="#proof">Results</a><a href="#route">Route</a><a href="#approach">Approach</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <h1>Stan Kikot</h1>
+  <p class="lede">I find out what customers really need, then turn it into decisions leaders can bet on. Faster now, with AI.</p>
+  <a class="btn" href="#contact">Start a conversation</a><a class="btn ghost" href="#proof">See results</a>
+  <div class="fig" aria-label="Career route across three continents from 2001 to today"><svg id="route" role="img"></svg></div>
+</div></header>
+
+<section class="band strip"><div class="wrap stats">
+  <div class="stat"><strong>15+ years</strong><span>customer research, strategy and product</span></div>
+  <div class="stat"><strong>3 continents</strong><span>Asia, Europe and global client work</span></div>
+  <div class="stat"><strong>USD 1M</strong><span>research contracts won in one year</span></div>
+  <div class="stat"><strong>+10 NPS</strong><span>on a product launched from user research</span></div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>What I do</h2>
+  <p class="lede" style="margin-bottom:0">Three ways I help leadership teams stop guessing about customers.</p>
+  <div class="grid3">
+    <div class="card"><span class="k">Customer and user research</span><h3>Know why people choose, stay or leave</h3><p>Interviews, surveys, field studies and usability tests, from one market to six. Clear findings, not data dumps.</p></div>
+    <div class="card"><span class="k">Customer experience programmes</span><h3>Listen at every touchpoint</h3><p>Feedback loops that connect what customers say to what the business earns, so the brand promise and its delivery stay aligned.</p></div>
+    <div class="card"><span class="k">AI-powered agile research</span><h3>Answers in days, not quarters</h3><p>Lean test-and-learn cycles that use AI to speed up analysis, so teams validate ideas against real customer needs before they spend.</p></div>
+  </div>
+</div></section>
+
+<section class="band strip" id="proof"><div class="wrap">
+  <h2>Selected results</h2>
+  <div class="cases">
+    <div class="case"><h3>Insurance price comparison tool</h3><p>Launched from 22 in-context customer interviews, prototypes tested with real users, then a pilot.</p><p class="res">70% monthly active users against a 50% target, +10 Net Promoter Score, about EUR 100K saved a year.</p></div>
+    <div class="case"><h3>Consumer finance launch in Vietnam</h3><p>Core team member at launch: field research across the country, business plan and licence application.</p><p class="res">Licence secured within 18 months; the business took the number one position.</p></div>
+    <div class="case"><h3>New gaming initiative for a global software brand</h3><p>Six months of discovery: 31 in-depth interviews and a 400-person survey, personas and a design sprint.</p><p class="res">The initiative survived a post-merger leadership review.</p></div>
+    <div class="case"><h3>Customer experience business development</h3><p>Built a customer experience practice pipeline in the Czech market for a global research company.</p><p class="res">USD 1M in contracts secured within one year.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="route"><div class="wrap">
+  <h2>The route so far</h2>
+  <div class="grid3">
+    <div class="card"><span class="k">2001 to 2005 · Prague</span><h3>Finance and deals</h3><p>Mergers and acquisitions advisory, municipal finance and structured deals at a Czech bank.</p></div>
+    <div class="card"><span class="k">2005 to 2016 · Vietnam, Prague, Bratislava</span><h3>Research leader</h3><p>Chief analyst at a consumer finance start-up in Vietnam, then strategy and research manager at an international insurer.</p></div>
+    <div class="card"><span class="k">2016 to today · Europe and global</span><h3>Customer officer and research lead</h3><p>Chief Customer Officer at a financial services platform, then senior research lead for sports media, software, e-commerce and health clients.</p></div>
+  </div>
+</div></section>
+
+<section class="band strip" id="approach"><div class="wrap">
+  <h2>How I work</h2>
+  <div class="steps">
+    <div class="step"><h3>Frame</h3><p>Start from one business decision, not a list of questions.</p></div>
+    <div class="step"><h3>Listen</h3><p>Talk to real customers and read their behaviour, not just their answers.</p></div>
+    <div class="step"><h3>Test</h3><p>Turn findings into quick experiments with AI speeding up the analysis.</p></div>
+    <div class="step"><h3>Decide</h3><p>Hand over a clear recommendation, the evidence behind it and the next step.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Have a customer question worth answering?</h2>
+    <p class="lede">Tell me the decision you are facing. I will reply with how research could de-risk it.</p>
+    <p>Email: <a href="mailto:stanislav.kikot@seznam.cz">stanislav.kikot@seznam.cz</a></p>
+    <p class="note">Or use the form: it prepares a message you can copy into an email.</p>
+  </div>
+  <form id="f" novalidate>
+    <label for="n">Your name<input id="n" name="n" autocomplete="name" required></label>
+    <label for="c">Company<input id="c" name="c" autocomplete="organization"></label>
+    <label for="t">Topic<select id="t" name="t"><option>Customer or user research</option><option>Customer experience programme</option><option>AI-powered agile research</option><option>Something else</option></select></label>
+    <label for="m">The decision you are facing<textarea id="m" name="m" required></textarea></label>
+    <button class="btn" type="submit">Prepare my message</button>
+    <div id="out" role="status"><pre id="msg"></pre><button class="btn" type="button" id="copy">Copy message</button><p class="note">Then send it to stanislav.kikot@seznam.cz</p></div>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">Stan Kikot · Customer research, experience and AI · Prague</div></footer>
+
+<script>
+{
+  const s=document.getElementById('route');
+  const stops=[
+    {y:'2001',t:'Prague',d:'Finance and deals'},
+    {y:'2005',t:'Vietnam',d:'Start-up launch'},
+    {y:'2010',t:'Prague and Bratislava',d:'Insurance research'},
+    {y:'2016',t:'Prague',d:'Customer officer'},
+    {y:'2021',t:'Global clients',d:'Research lead'},
+    {y:'Today',t:'AI-powered research',d:'Next stop'}
+  ];
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+    const narrow=W<600;let pts;
+    if(narrow){
+      pts=stops.map((p,i)=>({x:i%2?W*0.62:W*0.12,y:30+i*(H-60)/(stops.length-1)}));
+    }else{
+      pts=stops.map((p,i)=>({x:40+i*(W-80)/(stops.length-1),y:H*0.62-Math.sin(i/(stops.length-1)*Math.PI*1.15)*H*0.32}));
+    }
+    let d=`M${pts[0].x},${pts[0].y}`;
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];
+      d+=narrow?` C${a.x},${(a.y+b.y)/2} ${b.x},${(a.y+b.y)/2} ${b.x},${b.y}`:` C${(a.x+b.x)/2},${a.y} ${(a.x+b.x)/2},${b.y} ${b.x},${b.y}`;}
+    const grid=Array.from({length:7},(_,i)=>`<line x1="0" x2="${W}" y1="${(i+.5)*H/7}" y2="${(i+.5)*H/7}" stroke="rgba(143,211,255,.07)"/>`).join('');
+    const last=pts.length-1;
+    const marks=pts.map((p,i)=>{
+      const lx=narrow?p.x+18:p.x,la=narrow?'start':(i===0?'start':i===last?'end':'middle');
+      const ly=narrow?p.y-2:(p.y<H*0.4?p.y+34:p.y-40);
+      const col=i===last?'#ff5c8a':'#8fd3ff';
+      return `${i===last?`<circle class="pulse" cx="${p.x}" cy="${p.y}" r="9" fill="none" stroke="#ff5c8a" stroke-width="2"/>`:''}
+      <circle cx="${p.x}" cy="${p.y+3}" r="9" fill="rgba(0,0,0,.35)"/>
+      <circle cx="${p.x}" cy="${p.y}" r="9" fill="#0a2540" stroke="${col}" stroke-width="3"/>
+      <circle cx="${p.x-2}" cy="${p.y-2}" r="3" fill="#fff" opacity=".85"/>
+      <text x="${lx}" y="${ly}" text-anchor="${la}" fill="${col}" font-size="15" font-weight="700">${stops[i].y}</text>
+      <text x="${lx}" y="${ly+19}" text-anchor="${la}" fill="#fff" font-size="15">${stops[i].t}</text>
+      <text x="${lx}" y="${ly+37}" text-anchor="${la}" fill="#b9d3ea" font-size="13">${stops[i].d}</text>`;
+    }).join('');
+    s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".35"/><stop offset=".8" stop-color="#8fd3ff"/><stop offset="1" stop-color="#ff5c8a"/></linearGradient></defs>${grid}
+      <path d="${d}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="7" transform="translate(0,4)"/>
+      <path d="${d}" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1" stroke-dasharray="2 10"/>${marks}`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+  const f=document.getElementById('f'),out=document.getElementById('out'),msg=document.getElementById('msg');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    if(!v('n')||!v('m')){(v('n')?document.getElementById('m'):document.getElementById('n')).focus();return;}
+    msg.textContent=`Hello Stan,\n\nI am ${v('n')}${v('c')?' from '+v('c'):''}. Topic: ${v('t')}.\n\n${v('m')}\n\nCould we find time for a short call or a coffee?`;
+    out.style.display='block';
+  });
+  document.getElementById('copy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(msg.textContent);document.getElementById('copy').textContent='Copied';}
+    catch(err){document.getElementById('copy').textContent='Select the text above to copy';}
+  });
+}
+</script>
+</body>
+</html>
