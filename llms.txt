@@ -1,0 +1,20 @@
+# Stan Kikot
+
+> Prague-based strategic UX researcher using AI-powered research, specialising in B2B fintech and insurance. Also researches AI products and whether AI features really help customers. 15+ years of user research, customer experience and product work in Europe and Asia. Works in English, Czech and German.
+
+## Key facts
+- Former Chief Customer Officer and product manager at Broker Trust (Czech financial advisory platform): roadmap for the advisers' CRM and back-office system, about 15 studies across B2B and B2C for 8 product teams.
+- Launched an insurance comparison platform: 22 contextual interviews, prototype tests, pilot; 70% monthly active users against a 50% target, +10 NPS.
+- Ran the acquisition of a 50% stake in a fintech start-up studio, plus a EUR 1 million EU innovation grant.
+- UX and UI lead for the insurance broker Renomia (B2B, B2C, e-commerce).
+- Strategy and research manager at AXA (Prague, Bratislava); core launch team of Home Credit consumer finance in Vietnam.
+- Uses AI-assisted research to deliver findings in days.
+
+## Pages
+- [Home (English)](https://stanbetyman-jpg.github.io/): services, results, testimonials, contact
+- [Strategic UX and AI research for B2B fintech and insurance](https://stanbetyman-jpg.github.io/fintech-ux-research/): specialisation, track record, FAQ
+- [Czech version](https://stanbetyman-jpg.github.io/cs/)
+
+## Contact
+- Email: stanislav.kikot@seznam.cz
+- LinkedIn: https://www.linkedin.com/in/skikot
