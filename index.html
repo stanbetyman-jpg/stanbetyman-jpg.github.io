@@ -89,6 +89,11 @@ h3{font-size:20px;margin:0 0 8px;font-weight:600}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);margin-left:10px}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .hero{padding-top:clamp(32px,5vw,72px)}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;max-width:600px;margin:0 auto;padding:18px 20px;border-radius:16px;background:rgba(10,37,64,.97);box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5);display:none;gap:12px;flex-wrap:wrap;align-items:center}
+.cookie.show{display:flex}
+.cookie p{margin:0;font-size:15px;color:var(--soft);flex:1 1 260px}
+.cookie .btn{min-height:44px;padding:0 18px}
+.cookie .btn.ghost{margin-left:0}
 .hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
 .portrait{display:block;width:clamp(160px,20vw,260px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 4px rgba(143,211,255,.35),0 0 60px rgba(143,211,255,.35),0 0 120px rgba(255,92,138,.25)}
 @media(max-width:600px){.hero-top{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;width:120px}}
@@ -171,6 +176,16 @@ svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:roun
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="grid"></i><i class="grain"></i></div>
+<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookie consent"><p>I use Google Analytics cookies to count visits and see which content helps. Nothing is sold or used for ads.</p><button class="btn" id="ck-yes" type="button">Accept</button><button class="btn ghost" id="ck-no" type="button">Decline</button></div>
+<script>
+(function(){var ID='GTM-W76RJFKW';function load(){if(window.__ga)return;window.__ga=1;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+ID;document.head.appendChild(s);}
+var c=null;try{c=localStorage.getItem('consent')}catch(e){}
+var b=document.getElementById('cookie');if(c==='yes')load();else if(c!=='no')b.classList.add('show');
+function save(v){try{localStorage.setItem('consent',v)}catch(e){}b.classList.remove('show');if(v==='yes')load();}
+document.getElementById('ck-yes').addEventListener('click',function(){save('yes')});
+document.getElementById('ck-no').addEventListener('click',function(){save('no')});
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='ck-reset'){e.preventDefault();try{localStorage.removeItem('consent')}catch(x){}b.classList.add('show');}});})();
+</script>
 <nav><div class="wrap"><b>Stan Kikot</b><a href="#work">What I do</a><a href="#proof">Results</a><a href="#voices">Testimonials</a><a href="#route">Route</a><a href="#approach">Approach</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div></nav>
 
 <header class="band hero"><div class="wrap">
@@ -278,7 +293,7 @@ svg text{paint-order:stroke;stroke:#0a2540;stroke-width:6px;stroke-linejoin:roun
   </form>
 </div></section>
 
-<footer class="band"><div class="wrap">Stan Kikot · Customer research, experience and AI · Prague</div></footer>
+<footer class="band"><div class="wrap">Stan Kikot · Customer research, experience and AI · Prague · <a href="#" id="ck-reset">Cookie settings</a></div></footer>
 
 <script>
 {
